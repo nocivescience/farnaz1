@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+</head>
+<style>
+    .imagenes{
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+    .farni {
+        width: 125px;
+        height: 200px;
+        border: solid black 2px;
+        border-radius: 6px;
+    }
+    .hermosa{
+        width: 125px;
+        height: 200px;
+        perspective: 1000px;
+        cursor: pointer;
+    }
+    .hermosa.flipped .inner{
+        transform: rotateX(180deg);
+    }
+    .inner{
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.5s;
+        transform-style: preserve-3d;
+    }
+    .front, .back{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+    }
+    .front{
+        background-color: aqua;
+    }
+    .back{
+        transform: rotateX(180deg);
+    }
+</style>
+
+<body>
+    <div class="imagenes">
+        <div class="hermosa">
+            <div class="inner">
+                <div class="front"></div>
+                <div class="back">
+                    <img class="farni" id="farnaz1" src="imagenes/1.jpg" alt="Farnaz" />
+                </div>
+            </div>
+        </div>
+        <div class="hermosa">
+            <div class="inner">
+                <div class="front"></div>
+                <div class="back">
+                    <img class="farni" src="imagenes/2.jpeg" alt="Farnaz" id="farnaz2" />
+                </div>
+            </div>
+        </div>
+        <div class="hermosa">
+            <div class="inner">
+                <div class="front"></div>
+                <div class="back">
+                    <img class="farni" src="imagenes/3.jpeg" alt="Farnaz" id="farnaz3" />
+                </div>
+            </div>
+        </div>
+        <div class="hermosa">
+            <div class="inner">
+                <div class="front"></div>
+                <div class="back">
+                    <img class="farni" src="imagenes/4.PNG" alt="Farnaz" id="farnaz4" />
+                </div>
+            </div>
+        </div>
+        <div class="hermosa">
+            <div class="inner">
+                <div class="front"></div>
+                <div class="back">
+                    <img class="farni" src="imagenes/5.jpg" alt="Farnaz" id="farnaz5" />
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        const imagenes = Array.from(document.querySelectorAll('.hermosa'));
+        imagenes.forEach((card)=>{
+            card.addEventListener('mouseover', ()=>{
+                card.classList.toggle('flipped')
+            })
+        })
+    </script>
+</body>
+
+</html>

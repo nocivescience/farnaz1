@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .card{
+        width: 100px;
+        height: 100px;
+        border: 1px solid black;
+        display: inline-block;
+        margin: 10px;
+        text-align: center;
+        line-height: 100px;
+        font-family: Arial, sans-serif;
+        background-color: #2b8eff;      
+    }
+    .card.size{
+        width: 150px;
+        height: 150px;
+    }
+</style>
+<body>
+    <div class="cards"></div>
+    <script>
+        const cardsContainer = document.querySelector('.cards');
+
+        for (let i = 1; i <= 10; i++) {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.textContent = `Card ${i}`;
+            cardsContainer.appendChild(card);
+        }
+        function shuffleCards() {
+            const cards = Array.from(cardsContainer.children);
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                cardsContainer.appendChild(cards[j]);
+                cards.splice(j, 1);
+            }
+        }
+        function sizeCard(tarjeta){
+            tarjeta.classList.toggle('size');
+            console.log('tarjeta');
+        }
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 's' || event.key === 'S') {
+                shuffleCards();
+            }
+        });
+        Array.from(cardsContainer.children).slice(3,6).forEach((card) => {
+            card.addEventListener('click', () => {
+                sizeCard(card);
+                console.log('aca');
+            });
+        });
+    </script>
+</body>
+</html>
